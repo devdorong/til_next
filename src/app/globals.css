@@ -16,7 +16,7 @@ li {
 }
 html {
   font-size: 16px;
-  overflow-y: hidden;
+  overflow-x: hidden;
 }
 body {
   color: #000;
