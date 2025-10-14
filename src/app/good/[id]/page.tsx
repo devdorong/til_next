@@ -2,23 +2,20 @@ import { GoodDataType } from "@/types/types";
 import styles from "@/app/good/[id]/page.module.css";
 import Image from "next/image";
 
-const mockData: GoodDataType = {
-  id: 1,
-  title: "피엘라벤 폴드색 No.1 백팩 (15인치 노트북 수납 가능)",
-  price: 109.95,
-  description:
-    "일상용으로 완벽한 백팩으로, 출퇴근이나 숲속 산책에도 적합합니다. 15인치 노트북을 넣을 수 있는 패드 처리된 내부 수납공간이 있습니다.",
-  category: "남성 의류",
-  image: "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
-  rating: { rate: 3.9, count: 120 },
-};
 interface PageProps {
   params: Promise<{ id: string }>;
 }
-
 async function page({ params }: PageProps) {
   const { id } = await params;
-  const { title, image, category, description, rating } = mockData;
+
+  // fetch 를 이용한 자료 출력
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`,
+    { cache: "force-cache" }
+  );
+  const good: GoodDataType = await response.json();
+
+  const { title, image, category, description, rating } = good;
   return (
     <div className={styles.container}>
       <div className={styles.title}>{title}</div>

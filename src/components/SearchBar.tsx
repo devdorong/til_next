@@ -1,17 +1,27 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import styles from "@/components/SearchBar.module.css";
 
 export const SearchBar = () => {
-  const [search, setSearch] = useState("");
   // 동적 라우팅
-  const router = useRouter();
+  const router = useRouter(); // next 의 navigation
+  const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+
+  const q = searchParams.get("keyword");
+  useEffect(() => {
+    setSearch(q || "");
+  }, [q]);
+
+
+
   const handleSearch = () => {
-    if (!search.trim()) {
+    // 같은 검색어를 다시 검색 요청할 필요는 없다
+    if (!search.trim() || q === search) {
       return;
     }
-    router.push(`/search?keyword=${search}`);
+    router.push(`/search?keyword=jewelery`);
     setSearch("");
   };
 
