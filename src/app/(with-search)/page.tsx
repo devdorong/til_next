@@ -1,6 +1,5 @@
 import styles from "@/app/(with-search)/page.module.css";
 import GoodItem from "@/components/GoodItem";
-import goods from "@/mock/good.json";
 import { GoodDataType } from "@/types/types";
 
 // Data Fetching : 데이터를 불러오면 Next.js 서버가 데이터를 보관(Cache)
@@ -12,7 +11,7 @@ async function AllGoods() {
   // 아래의 fetch 함수는 js 내장 함수가 아니라 Next.js 의 내장함수
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/products?limit=10`,
-    { next: { revalidate: 3600 } }
+    { cache: "force-cache" }
   );
   const allGoods: GoodDataType[] = await response.json();
   // console.log(allGoods);
@@ -29,7 +28,8 @@ async function AllGoods() {
 async function RecommendGoods() {
   // 아래의 fetch 함수는 js 내장 함수가 아니라 Next.js 의 내장함수
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=3`
+    `${process.env.NEXT_PUBLIC_API_URL}/products?limit=3`,
+    { cache: "force-cache" }
   );
   const recommendGoods: GoodDataType[] = await response.json();
   // console.log(recommendGoods);

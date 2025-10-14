@@ -2,6 +2,11 @@ import { GoodDataType } from "@/types/types";
 import styles from "@/app/good/[id]/page.module.css";
 import Image from "next/image";
 
+// 약속된 Next 함수임(미리 페이지를 Static Page 이고, SSR 페이지이다.)
+export function generateStaticParams() {
+  return [{ id: "1" }, { id: "2" }, { id: "3" }];
+}
+
 interface PageProps {
   params: Promise<{ id: string }>;
 }
